@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTD Darshan Auto-Fill Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header>
+      <div class="header-logo">🕉️</div>
+      <div class="header-text">
+        <h1>TTD Darshan</h1>
+        <p>Auto-Fill Pro</p>
+      </div>
+    </header>
+
+    <!-- Status banner -->
+    <div id="statusBanner" class="status-banner hidden"></div>
+</div>
+
+  <div class="live-status-card">
+    <div class="live-status-label">🌐 Session State</div>
+    <div id="sessionState" class="live-status-value">
+      Waiting...
+    </div>
+  </div>
+
+  <div class="live-status-card">
+    <div class="live-status-label">⚡ Automation State</div>
+    <div id="automationState" class="live-status-value">
+      Idle
+    </div>
+  </div>
+
+  <button id="btnTriggerRelease" class="btn btn-primary release-btn">
+    🚀 Trigger Release Engine
+  </button>
+
+</div>
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="pilgrims">👥 Pilgrims</button>
+      <button class="tab" data-tab="settings">⚙️ Settings</button>
+      <button class="tab" data-tab="help">❓ Help</button>
+    </div>
+
+    <!-- ── PILGRIMS TAB ── -->
+    <div id="tab-pilgrims" class="tab-content active">
+
+      <div class="action-row">
+        <button id="btnAutoFill" class="btn btn-primary">
+          <span class="btn-icon">⚡</span>
+          <span>Start Auto-Fill</span>
+        </button>
+        <button id="btnSave" class="btn btn-save">
+          <span class="btn-icon">💾</span>
+          <span>Save</span>
+        </button>
+      </div>
+
+      <div class="pilgrim-list" id="pilgrimList">
+        <!-- Cards injected by popup.js -->
+      </div>
+
+    </div>
+
+    <!-- ── SETTINGS TAB ── -->
+    <div id="tab-settings" class="tab-content">
+      <div class="settings-group">
+        <h3>Automation Options</h3>
+
+        <label class="toggle-row">
+          <span>Auto-click Continue button</span>
+          <label class="toggle">
+            <input type="checkbox" id="optContinue" checked />
+            <span class="slider"></span>
+          </label>
+        </label>
+
+        <label class="toggle-row">
+          <span>Auto-click Pay Now button</span>
+          <label class="toggle">
+            <input type="checkbox" id="optPayNow" checked />
+            <span class="slider"></span>
+          </label>
+        </label>
+
+        <div class="setting-note">
+          These options let you review before each step. Disable to stop automation at that point.
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Data Management</h3>
+        <button id="btnClearAll" class="btn btn-danger">🗑️ Clear All Pilgrim Data</button>
+      </div>
+    </div>
+
+    <!-- ── HELP TAB ── -->
+    <div id="tab-help" class="tab-content">
+      <div class="help-content">
+        <h3>How to use</h3>
+        <ol>
+          <li>Save your pilgrim details in the <strong>Pilgrims</strong> tab</li>
+          <li>On TTD website, log in and select your booking date & slot</li>
+          <li>Select the number of pilgrims and click <strong>Continue</strong></li>
+          <li>When the pilgrim details form appears, click <strong>Start Auto-Fill</strong> in this extension</li>
+          <li>The extension will fill all fields, click Continue, then click Pay Now automatically</li>
+        </ol>
+
+        <h3>Tips</h3>
+        <ul>
+          <li>Fill pilgrims in order (1, 2, 3…) — the extension fills from first saved pilgrim</li>
+          <li>If you book for fewer people than saved, the extra entries are ignored</li>
+          <li>Name must match your Aadhaar Card exactly</li>
+          <li>Works for both SED and Sri PAT darshan booking</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

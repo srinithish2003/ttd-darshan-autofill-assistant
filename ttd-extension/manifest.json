@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "TTD Darshan Auto-Fill Pro",
+  "version": "3.0.0",
+  "description": "TTD Darshan Auto-Fill + Release-Time Automation Engine",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "alarms",
+    "notifications"
+  ],
+
+  "host_permissions": [
+    "https://ttdevasthanams.ap.gov.in/*",
+    "https://worldtimeapi.org/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TTD Darshan Auto-Fill Pro"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://ttdevasthanams.ap.gov.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
